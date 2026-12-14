@@ -1,0 +1,2969 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Standing Orders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #080d16;
+        --panel: #0e1625;
+        --panel2: #1b2232;
+        --line: #20293c;
+        --fg: #fafbf9;
+        --dim: #98a1b3;
+        --side: #0b111e;
+        --red: #ff4d5e;
+        --orange: #ff9f43;
+        --green: #3ddc84;
+        --blue: #4da3ff;
+        --grey: #506795;
+        --primary: #11d463;
+        --btn: #11d463;
+        --link: #5af299;
+        --input: #20293c;
+        --r: 1rem;
+        --shadow: 0px 10px 40px 0px hsl(0 0% 0% / 0.3),
+          0px 1px 2px -1px hsl(0 0% 0% / 0.3);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          color-scheme: light;
+          --bg: #f9fbf8;
+          --panel: #ffffff;
+          --panel2: #eff3ed;
+          --line: #e0ebe5;
+          --fg: #0e1625;
+          --dim: #626d84;
+          --side: #ffffff;
+          --grey: #4582a1b;
+          --btn: #11d463;
+          --link: #0da54d;
+          --input: #e7efea;
+          --shadow: 0px 10px 40px 0px hsl(220 45% 10% / 0.08),
+            0px 1px 2px -1px hsl(220 45% 10% / 0.08);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        grid-template-rows: 100vh;
+        font: 13px/1.5 Inter, -apple-system, ui-sans-serif, system-ui,
+          sans-serif;
+        letter-spacing: -0.015em;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      @media (max-width: 900px) {
+        body {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto 80vh;
+          height: auto;
+        }
+      }
+      aside {
+        background: var(--side);
+        border-right: 1px solid var(--line);
+        padding: 18px;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .brand div b {
+        display: block;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+      .brand div span {
+        display: block;
+        color: var(--dim);
+        font-size: 12px;
+      }
+      .brand .mk {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        background: var(--btn);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow: var(--shadow);
+      }
+      .lbl {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dim);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 7px;
+      }
+      .ltabs {
+        display: flex;
+        gap: 6px;
+        padding: 12px 12px 0;
+      }
+      .lt {
+        flex: 1;
+        padding: 7px 10px;
+        border-radius: 99px;
+        font-weight: 600;
+        font-size: 12.5px;
+        color: var(--dim);
+      }
+      .mt {
+        flex: 1;
+        padding: 7px 10px;
+        border-radius: 99px;
+        font-weight: 600;
+        font-size: 12.5px;
+        color: var(--dim);
+      }
+      .mt.on {
+        background: var(--btn);
+        border-color: var(--btn);
+        color: #fff;
+      }
+      .lt.on {
+        background: var(--btn);
+        border-color: var(--btn);
+        color: #fff;
+      }
+      .lt b {
+        font-weight: 600;
+        opacity: 0.85;
+        margin-left: 4px;
+      }
+      .lp {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        flex: 1;
+      }
+      .lp[hidden] {
+        display: none;
+      }
+      #brows {
+        overflow: auto;
+        flex: 1;
+        padding: 4px 12px 14px;
+      }
+      .bgrp {
+        margin-top: 12px;
+      }
+      .bh {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 12.5px;
+      }
+      .bh i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        align-self: center;
+      }
+      .bh span {
+        color: var(--dim);
+        font-size: 11.5px;
+        flex: 1;
+      }
+      .bh em {
+        font-style: normal;
+        color: var(--dim);
+      }
+      .brow {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 9px 10px;
+        margin-top: 6px;
+      }
+      .bt a {
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .bt small {
+        color: var(--dim);
+      }
+      .seg {
+        display: flex;
+        gap: 4px;
+        margin-top: 7px;
+      }
+      .seg button {
+        flex: 1;
+        padding: 5px 3px;
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 10px;
+        color: var(--dim);
+        background: var(--panel);
+      }
+      .seg button.on.clear {
+        background: var(--green);
+        border-color: var(--green);
+        color: #06210f;
+      }
+      .seg button.on.caution {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: #2a1600;
+      }
+      .seg button.on.block {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+      }
+      .seg button.on.none {
+        background: var(--line);
+        color: var(--fg);
+      }
+      .fw {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 7px;
+        font-size: 11px;
+        color: var(--dim);
+      }
+      .fw span {
+        margin-right: 2px;
+      }
+      .fw button {
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 10px;
+        background: var(--panel);
+        color: var(--dim);
+      }
+      .fw button.on {
+        background: var(--green);
+        border-color: var(--green);
+        color: #06210f;
+      }
+      .bm {
+        font-size: 11px;
+        color: var(--dim);
+        margin-top: 5px;
+      }
+      .bm a {
+        cursor: pointer;
+        color: var(--link);
+      }
+      .badd {
+        padding: 10px 12px 14px;
+        border-top: 1px solid var(--line);
+      }
+      .badd summary {
+        color: var(--dim);
+        font-size: 12px;
+      }
+      .badd .in {
+        display: grid;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .lbl i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        color: var(--fg);
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 9px 12px;
+        width: 100%;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+        letter-spacing: inherit;
+      }
+      input,
+      select {
+        border-color: var(--input);
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px
+          color-mix(in srgb, var(--primary) 25%, transparent);
+      }
+      button:not(.on):not(.primary):hover {
+        border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+      }
+      button.primary:hover {
+        filter: brightness(1.08);
+      }
+      pre,
+      .chunk pre,
+      .pill b,
+      .bh em,
+      .lt b {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: 0;
+      }
+      button {
+        cursor: pointer;
+        width: auto;
+        font-weight: 600;
+      }
+      button.primary {
+        background: var(--btn);
+        border-color: var(--btn);
+        color: #fff;
+      }
+      .sub {
+        color: var(--dim);
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 7px;
+      }
+      .chips:empty {
+        display: none;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 4px 3px 9px;
+        border-radius: 99px;
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        font-size: 12px;
+      }
+      .chip.al {
+        border-style: dashed;
+      }
+      .chip.lock {
+        opacity: 0.8;
+        padding-right: 9px;
+      }
+      .chip small {
+        color: var(--dim);
+      }
+      .chip button {
+        padding: 0 6px;
+        border: 0;
+        background: none;
+        color: var(--dim);
+        font-size: 15px;
+        line-height: 1.2;
+      }
+      .pick {
+        position: relative;
+      }
+      .dd {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        margin-top: 4px;
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        z-index: 9;
+        max-height: 240px;
+        overflow: auto;
+        box-shadow: var(--shadow);
+      }
+      .dd div {
+        padding: 7px 10px;
+        cursor: pointer;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .dd div:hover {
+        background: var(--line);
+      }
+      .dd em {
+        font-style: normal;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--link);
+      }
+      .dd span {
+        margin-left: auto;
+        color: var(--dim);
+      }
+      details summary {
+        cursor: pointer;
+      }
+      .conn summary {
+        color: var(--dim);
+        font-size: 12px;
+      }
+      .conn .in {
+        display: grid;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      pre {
+        max-height: 170px;
+        overflow: auto;
+        background: var(--panel2);
+        padding: 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        margin: 6px 0 0;
+      }
+      #msg {
+        color: var(--dim);
+        font-size: 12px;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        min-width: 0;
+        min-height: 0;
+      }
+      .stage.nolist {
+        grid-template-columns: 1fr;
+      }
+      .stage.nolist #list {
+        display: none;
+      }
+      .mapwrap {
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(
+          circle at 50% 40%,
+          var(--panel2),
+          var(--bg) 70%
+        );
+        min-width: 0;
+      }
+      #map {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+      }
+      #map.drag {
+        cursor: grabbing;
+      }
+      .tools {
+        position: absolute;
+        right: 14px;
+        top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--dim);
+      }
+      .tools select {
+        width: auto;
+        padding: 6px 10px;
+        box-shadow: var(--shadow);
+        font-size: 12.5px;
+        border-radius: 99px;
+      }
+      .legend {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-width: calc(100% - 290px);
+      }
+      .pill {
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 11px;
+        border-radius: 99px;
+        background: color-mix(in srgb, var(--panel) 90%, transparent);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        cursor: pointer;
+        user-select: none;
+        font-weight: 500;
+      }
+      .pill i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .pill b {
+        color: var(--dim);
+        font-weight: 500;
+      }
+      .pill.off {
+        opacity: 0.45;
+      }
+      .pill.off i {
+        background: var(--dim) !important;
+      }
+      #tip {
+        position: absolute;
+        pointer-events: none;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 8px 10px;
+        box-shadow: var(--shadow);
+        display: none;
+        z-index: 4;
+        min-width: 160px;
+      }
+      #tip b {
+        display: block;
+      }
+      #tip span {
+        color: var(--dim);
+        font-size: 12px;
+        display: block;
+      }
+      #empty {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--dim);
+        text-align: center;
+        padding: 30px;
+        pointer-events: none;
+      }
+      .hint {
+        position: absolute;
+        right: 14px;
+        bottom: 10px;
+        color: var(--dim);
+        font-size: 11px;
+        pointer-events: none;
+      }
+      #list {
+        background: var(--side);
+        border-left: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      #list .top {
+        padding: 12px 12px 8px;
+      }
+      #rows {
+        overflow: auto;
+        flex: 1;
+        padding: 0 8px 14px;
+      }
+      #rows summary {
+        padding: 8px 4px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+        background: var(--panel);
+        z-index: 1;
+      }
+      #rows summary i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+      #rows summary b {
+        margin-left: auto;
+        color: var(--dim);
+        font-weight: 500;
+      }
+      .rr {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 8px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .rr:hover,
+      .rr.sel {
+        background: var(--panel2);
+      }
+      .rr span {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .rr small {
+        color: var(--dim);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      #modal {
+        position: fixed;
+        inset: 0;
+        background: #000a;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+      #modal[hidden] {
+        display: none;
+      }
+      .mbox {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        width: min(1180px, 100%);
+        max-height: calc(100vh - 40px);
+        max-height: calc(100dvh - 40px);
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow);
+      }
+      .mhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+      }
+      .mhead button {
+        border: 0;
+        background: none;
+        font-size: 22px;
+        line-height: 1;
+        color: var(--dim);
+        padding: 0 4px;
+      }
+      .mbody {
+        display: grid;
+        grid-template-columns: 290px 1fr;
+        gap: 20px;
+        padding: 18px;
+        overflow: auto;
+        min-height: 0;
+      }
+      @media (max-width: 860px) {
+        .mbody {
+          grid-template-columns: 1fr;
+        }
+      }
+      .mleft {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+      .mleft label {
+        display: grid;
+        gap: 5px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .mleft label.chk {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--fg);
+      }
+      .mleft label.chk input {
+        width: auto;
+      }
+      textarea {
+        font: inherit;
+        color: var(--fg);
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 8px 10px;
+        width: 100%;
+        outline: none;
+        resize: vertical;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+      }
+      .prev {
+        max-width: 460px;
+        background: #0a1420;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .prev img {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 120px;
+      }
+      .acts {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 10px 0 16px;
+      }
+      .chunk {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+      .ch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 10px;
+        background: var(--panel2);
+      }
+      .ch small {
+        color: var(--dim);
+        margin-right: auto;
+      }
+      .ch b {
+        font-size: 12px;
+      }
+      .chunk pre {
+        margin: 0;
+        border-radius: 0;
+        max-height: 240px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: transparent;
+        font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace;
+        padding: 10px;
+      }
+      .dc {
+        display: flex;
+        background: var(--panel2);
+        border-radius: var(--r);
+        overflow: hidden;
+        margin: 10px;
+        font-size: 13px;
+      }
+      .dc > i {
+        width: 5px;
+        background: var(--primary);
+        flex: none;
+      }
+      .dc .in {
+        flex: 1;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .dc h1 {
+        font-size: 20px;
+        margin: 0 0 2px;
+        letter-spacing: -0.02em;
+      }
+      .dc h2 {
+        font-size: 15px;
+        margin: 10px 0 3px;
+        letter-spacing: -0.01em;
+      }
+      .dc p {
+        margin: 2px 0;
+      }
+      .dc small {
+        display: block;
+        color: var(--dim);
+        margin-top: 6px;
+      }
+      .dc ul {
+        margin: 2px 0 4px;
+        padding-left: 18px;
+      }
+      .dc li {
+        margin: 2px 0;
+      }
+      .dc hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 12px 0;
+      }
+      .dc .sec {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .dc .sec > div {
+        min-width: 0;
+        flex: 1;
+      }
+      .dc .sec img {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        object-fit: cover;
+        flex: none;
+        background: var(--line);
+      }
+      .wh {
+        display: grid;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      #shErr,
+      #shWhMsg {
+        font-size: 12px;
+        color: var(--dim);
+      }
+      button,
+      .seg button,
+      .fw button,
+      .lt,
+      .mt {
+        border-radius: 99px;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <span class="mk">
+          <svg
+            viewBox="-1.44 -1.44 26.88 26.88"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="#ffffff"
+            color="rgb(255, 255, 255)"
+          >
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g
+              id="SVGRepo_tracerCarrier"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></g>
+            <g id="SVGRepo_iconCarrier">
+              <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+              <path
+                d="M12 3V7M12 17V21M3 12H7M17 12H21M12 12H12.01M19 12C19 15.866 15.866 19 12 19C8.13401 19 5 15.866 5 12C5 8.13401 8.13401 5 12 5C15.866 5 19 8.13401 19 12Z"
+                stroke="#ffffff"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+          </svg>
+        </span>
+        <div><b>Standing Orders</b><span>WarEra rules of engagement</span></div>
+      </div>
+      <div>
+        <div class="lbl">Our country</div>
+        <select id="us"></select>
+        <div class="sub" id="ourAl"></div>
+      </div>
+      <div id="p-ally" class="pick">
+        <div class="lbl">Formal allies · all regions</div>
+        <div class="chips"></div>
+        <input placeholder="Add a country or alliance…" autocomplete="off" />
+        <div class="dd" hidden></div>
+      </div>
+      <div id="p-nap" class="pick">
+        <div class="lbl">NAPs · core red, non-core orange</div>
+        <div class="chips"></div>
+        <input placeholder="Add a country or alliance…" autocomplete="off" />
+        <div class="dd" hidden></div>
+      </div>
+      <div>
+        <div class="lbl">Formal enemies</div>
+        <div class="chips" id="enemyChips"></div>
+        <div class="sub">Read from our country's war list in the game.</div>
+      </div>
+      <button
+        id="shareBtn"
+        class="primary"
+        style="width: 100%; margin-top: auto; padding: 11px"
+      >
+        Share to Discord
+      </button>
+      <details class="conn">
+        <summary>Connection and diagnostics</summary>
+        <div class="in">
+          <input id="base" list="bases" value="https://api2.warera.io/trpc" />
+          <datalist id="bases">
+            <option value="https://api2.warera.io/trpc"></option>
+            <option value="https://gateway.warerastats.io/trpc"></option>
+            <option
+              value="https://warera-proxy.0x5ca1ab1e.workers.dev/trpc"
+            ></option>
+          </datalist>
+          <input id="key" type="password" placeholder="API key (optional)" />
+          <button class="primary" id="load">Reload data</button>
+          <span id="msg"></span>
+          <div id="diag" class="sub"></div>
+          <pre id="araw"></pre>
+          <pre id="braw"></pre>
+        </div>
+      </details>
+    </aside>
+
+    <div class="stage" id="stage">
+      <div class="mapwrap">
+        <canvas id="map"></canvas>
+        <div class="tools">
+          <label
+            >Country names
+            <select id="lblT">
+              <option value="all">All</option>
+              <option value="hot">Pacts and enemies only</option>
+              <option value="off">Off</option>
+            </select></label
+          >
+        </div>
+        <div class="legend" id="legend"></div>
+        <div id="tip"></div>
+        <div id="empty">Loading live data…</div>
+        <div class="hint">
+          Scroll to zoom · drag to pan · double-click to reset · click a region
+          to select · dark centre = occupied
+        </div>
+      </div>
+      <div id="list">
+        <div class="ltabs">
+          <button class="lt" data-t="regions">Regions</button
+          ><button class="lt on" data-t="battles">
+            Battles <b id="bcount"></b>
+          </button>
+        </div>
+        <div class="lp" id="regPanel" hidden>
+          <div class="top">
+            <input id="q" placeholder="Search regions or countries…" />
+          </div>
+          <div id="rows"></div>
+        </div>
+        <div class="lp" id="bPanel">
+          <div id="brows"></div>
+          <details class="badd">
+            <summary>Add a battle by hand</summary>
+            <div class="in">
+              <input
+                id="bReg"
+                list="regList"
+                placeholder="Region name"
+              /><datalist id="regList"></datalist>
+              <select id="bAtt"></select
+              ><select id="bDef"></select>
+              <button class="primary" id="bAdd">Add battle</button
+              ><span class="sub" id="bAddMsg"></span>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal" hidden>
+      <div class="mbox">
+        <div class="mhead">
+          <b>Share to Discord</b
+          ><button id="mclose" aria-label="Close">×</button>
+        </div>
+        <div class="mbody">
+          <div class="mleft">
+            <label>Title<input id="shTitle" /></label>
+            <label
+              >Note (optional)<textarea id="shNote" rows="3"></textarea>
+            </label>
+            <label
+              >Map view<select id="shCrop">
+                <option value="fit">Zoom to coloured regions</option>
+                <option value="world">Whole world</option>
+              </select></label
+            >
+            <label
+              >Message detail<select id="shDetail">
+                <option value="short">Short (countries only)</option>
+                <option value="caution">
+                  Add regions for caution and enemies
+                </option>
+                <option value="all">Add every region</option>
+              </select></label
+            >
+            <label class="chk"
+              ><input type="checkbox" id="shB" />Include active battles</label
+            >
+            <label
+              >Country names on the image<select id="shLbls">
+                <option value="all">All</option>
+                <option value="hot">Pacts and enemies only</option>
+                <option value="off">Off</option>
+              </select></label
+            >
+          </div>
+          <div class="mright">
+            <div class="prev"><img id="shImg" alt="Map preview" /></div>
+            <div class="sub" style="margin-top: 6px">
+              Shown at roughly Discord in-feed size.
+            </div>
+            <div class="acts">
+              <button class="primary" id="shDl">Download PNG</button
+              ><button id="shCpImg">Copy image</button>
+            </div>
+            <div id="shErr"></div>
+            <div class="ltabs" style="padding: 0 0 10px">
+              <button class="mt on" data-t="post">Post to Discord</button
+              ><button class="mt" data-t="md">Copy markdown</button>
+            </div>
+            <div id="shPostPanel">
+              <div class="wh">
+                <input
+                  id="shWh"
+                  type="text"
+                  spellcheck="false"
+                  autocomplete="off"
+                  placeholder="https://discord.com/api/webhooks/…"
+                /><button class="primary" id="shPost">Post to channel</button
+                ><span id="shWhMsg"
+                  >Stored only in this browser. Posts the map image and the
+                  formatted message below.</span
+                >
+              </div>
+              <div id="shTxt"></div>
+            </div>
+            <div id="shMdPanel" hidden>
+              <div class="acts"><button id="shCpAll">Copy all</button></div>
+              <div id="shMd"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id),
+        NS = "http://www.w3.org/2000/svg";
+      const VB = {
+        x: -81.40726776123047,
+        y: 84.30608147515191,
+        w: 2000,
+        h: 1358,
+      };
+      let countries = [],
+        regions = [],
+        alliances = [],
+        enemies = new Set(),
+        allySet = new Set(),
+        napSet = new Set();
+      let items = [],
+        shapes = [],
+        pairs = new Map(),
+        labels = [],
+        sel = null,
+        hover = null;
+      const view = { k: 1, x: 0, y: 0 },
+        hide = {},
+        openG = {
+          red: true,
+          orange: true,
+          green: true,
+          blue: false,
+          grey: false,
+        };
+      const cid = (c) => c._id ?? c.id,
+        aid = (a) => a._id ?? a.id,
+        owner = (r) => r.country ?? r.owner,
+        core = (r) => r.initialCountry;
+      const S = { us: "", ally: [], nap: [], allyA: [], napA: [] };
+      try {
+        Object.assign(S, JSON.parse(localStorage.getItem("nap") || "{}"));
+        $("key").value = localStorage.getItem("nkey") || "";
+        $("base").value = localStorage.getItem("nbase") || $("base").value;
+      } catch (e) {}
+      const save = () => {
+        try {
+          localStorage.setItem("nap", JSON.stringify(S));
+          localStorage.setItem("nkey", $("key").value);
+          localStorage.setItem("nbase", $("base").value);
+        } catch (e) {}
+      };
+      const cname = (id) => countries.find((c) => cid(c) === id)?.name || "";
+      const css = (n) =>
+        getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+      if (innerWidth < 1150) $("stage").classList.add("nolist");
+
+      async function call(path, input) {
+        const h = {};
+        if ($("key").value) h["X-API-Key"] = $("key").value;
+        let u = $("base").value.replace(/\/$/, "") + "/" + path;
+        if (input) u += "?input=" + encodeURIComponent(JSON.stringify(input));
+        const res = await fetch(u, { headers: h });
+        if (!res.ok) throw new Error(path + " returned " + res.status);
+        const j = await res.json();
+        const d = j.result?.data ?? j;
+        return d?.json ?? d;
+      }
+      const toArr = (d) =>
+        Array.isArray(d)
+          ? d
+          : Object.entries(d || {}).map(([k, v]) => ({ _id: k, ...v }));
+
+      function members(a) {
+        const ids = new Set(countries.map(cid));
+        let best = [];
+        for (const v of Object.values(a)) {
+          if (!Array.isArray(v)) continue;
+          const f = [];
+          for (const x of v) {
+            if (typeof x === "string" && ids.has(x)) f.push(x);
+            else if (x && typeof x === "object") {
+              const y = Object.values(x).find(
+                (z) => typeof z === "string" && ids.has(z),
+              );
+              if (y) f.push(y);
+            }
+          }
+          if (f.length > best.length) best = f;
+        }
+        const by = countries
+          .filter((c) => {
+            let v = c.alliance ?? c.allianceId;
+            if (v && typeof v === "object") v = aid(v);
+            return v && v === aid(a);
+          })
+          .map(cid);
+        return [...new Set([...best, ...by])];
+      }
+      async function loadAlliances() {
+        alliances = [];
+        let cursor;
+        try {
+          for (let i = 0; i < 20; i++) {
+            const d = await call("alliance.getManyPaginated", {
+              limit: 50,
+              ...(cursor ? { cursor } : {}),
+            });
+            const it = Array.isArray(d) ? d : d.items ?? d.alliances ?? [];
+            alliances.push(...it);
+            cursor = d.nextCursor ?? d.cursor;
+            if (!cursor || !it.length) break;
+          }
+        } catch (e) {
+          $("diag").textContent = "Alliance fetch failed: " + e.message;
+        }
+        alliances.forEach((a) => (a._m = members(a)));
+        alliances.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        $("araw").textContent = alliances[0]
+          ? JSON.stringify(alliances[0], null, 1)
+          : "";
+      }
+      const ourAlliance = () => alliances.find((a) => a._m.includes(S.us));
+      const viaAlliances = (ids) =>
+        ids.flatMap((i) => alliances.find((a) => aid(a) === i)?._m || []);
+
+      async function loadAll() {
+        $("msg").textContent = "Loading…";
+        try {
+          countries = toArr(await call("country.getAllCountries")).filter((c) =>
+            cid(c),
+          );
+          countries.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+          regions = toArr(await call("region.getRegionsObject"));
+          await loadAlliances();
+          await loadBattles();
+          const known = new Set(countries.map(cid)),
+            ak = new Set(alliances.map(aid));
+          S.ally = S.ally.filter((i) => known.has(i));
+          S.nap = S.nap.filter((i) => known.has(i));
+          S.allyA = S.allyA.filter((i) => ak.has(i));
+          S.napA = S.napA.filter((i) => ak.has(i));
+          if (!known.has(S.us)) S.us = "";
+          save();
+          prepMap();
+          buildUs();
+          fillBattleForm();
+          await loadEnemies();
+          refresh();
+          $(
+            "msg",
+          ).textContent = `${countries.length} countries · ${regions.length} regions · ${alliances.length} alliances`;
+          $("empty").style.display = "none";
+        } catch (e) {
+          $("msg").textContent = "Failed: " + e.message;
+          $("empty").textContent =
+            "Could not load data (" +
+            e.message +
+            "). Try another base URL under Connection.";
+        }
+      }
+      async function loadEnemies() {
+        enemies = new Set();
+        if (!S.us) return;
+        let w = countries.find((x) => cid(x) === S.us)?.warsWith;
+        if (!w) {
+          try {
+            w = (await call("country.getCountryById", { countryId: S.us }))
+              .warsWith;
+          } catch (e) {}
+        }
+        (w || []).forEach((x) =>
+          enemies.add(typeof x === "object" ? cid(x) : x),
+        );
+      }
+
+      function buildUs() {
+        $("us").innerHTML =
+          '<option value="">Select your country…</option>' +
+          countries
+            .map((c) => `<option value="${cid(c)}">${c.name}</option>`)
+            .join("");
+        $("us").value = S.us;
+      }
+      $("us").onchange = async () => {
+        S.us = $("us").value;
+        save();
+        await loadEnemies();
+        refresh();
+      };
+      function chipsFor(k) {
+        const out = [];
+        if (k === "ally") {
+          const a = ourAlliance();
+          if (a)
+            out.push(
+              `<span class="chip al lock">${
+                a.name || "Alliance"
+              } <small>your alliance · ${
+                a._m.filter((x) => x !== S.us).length
+              }</small></span>`,
+            );
+        }
+        S[k + "A"].forEach((i) => {
+          const a = alliances.find((x) => aid(x) === i);
+          if (a)
+            out.push(
+              `<span class="chip al">${a.name} <small>${a._m.length}</small><button data-k="${k}A" data-i="${i}">×</button></span>`,
+            );
+        });
+        S[k].forEach((i) => {
+          const n = cname(i);
+          if (n)
+            out.push(
+              `<span class="chip">${n}<button data-k="${k}" data-i="${i}">×</button></span>`,
+            );
+        });
+        return out.join("");
+      }
+      function drawChips() {
+        for (const k of ["ally", "nap"]) {
+          const el = $("p-" + k).querySelector(".chips");
+          el.innerHTML = countries.length ? chipsFor(k) : "";
+          el.querySelectorAll("button").forEach(
+            (b) =>
+              (b.onclick = () => {
+                S[b.dataset.k] = S[b.dataset.k].filter(
+                  (x) => x !== b.dataset.i,
+                );
+                save();
+                refresh();
+              }),
+          );
+        }
+        const a = ourAlliance();
+        $("ourAl").textContent = S.us
+          ? a
+            ? `In ${a.name} with ${a._m.length - 1} other countries`
+            : "No alliance found for this country"
+          : "";
+        $("enemyChips").innerHTML = [...enemies]
+          .map((i) => cname(i))
+          .filter(Boolean)
+          .map((n) => `<span class="chip lock">${n}</span>`)
+          .join("");
+      }
+      for (const k of ["ally", "nap"]) {
+        const box = $("p-" + k),
+          inp = box.querySelector("input"),
+          dd = box.querySelector(".dd");
+        const open = () => {
+          const q = inp.value.trim().toLowerCase();
+          const as = alliances
+            .filter(
+              (a) =>
+                !S[k + "A"].includes(aid(a)) &&
+                (a.name || "").toLowerCase().includes(q),
+            )
+            .slice(0, 6)
+            .map(
+              (a) =>
+                `<div data-a="${aid(a)}"><em>Alliance</em>${a.name}<span>${
+                  a._m.length
+                }</span></div>`,
+            );
+          const cs = countries
+            .filter(
+              (c) =>
+                cid(c) !== S.us &&
+                !S[k].includes(cid(c)) &&
+                (c.name || "").toLowerCase().includes(q),
+            )
+            .slice(0, 7)
+            .map((c) => `<div data-c="${cid(c)}">${c.name}</div>`);
+          dd.innerHTML = as.concat(cs).join("");
+          dd.hidden = !dd.innerHTML;
+        };
+        inp.oninput = inp.onfocus = open;
+        inp.onblur = () => setTimeout(() => (dd.hidden = true), 100);
+        dd.onmousedown = (e) => {
+          e.preventDefault();
+          const d = e.target.closest("div");
+          if (!d) return;
+          if (d.dataset.a) S[k + "A"].push(d.dataset.a);
+          else S[k].push(d.dataset.c);
+          inp.value = "";
+          dd.hidden = true;
+          save();
+          refresh();
+        };
+      }
+
+      function status(r) {
+        const o = owner(r),
+          c = core(r);
+        if (o === S.us) return ["blue", ""];
+        if (allySet.has(o)) return ["red", "Ally"];
+        if (c && c !== o && enemies.has(c) && !enemies.has(o))
+          return ["red", "Enemy core, occupied"];
+        if (napSet.has(o))
+          return c && c !== o
+            ? ["orange", "NAP, non-core"]
+            : ["red", "NAP, core"];
+        if (c && napSet.has(c) && o !== c)
+          return ["orange", "Core of NAP, occupied"];
+        if (enemies.has(o)) return ["green", "Enemy"];
+        return ["grey", ""];
+      }
+      const LBL = {
+        red: "Do not attack",
+        orange: "Attack with caution",
+        green: "Attack freely",
+        blue: "Ours",
+        grey: "Other",
+      };
+      const COL = () => ({
+        red: css("--red"),
+        orange: css("--orange"),
+        green: css("--green"),
+        blue: css("--blue"),
+        grey: css("--grey"),
+      });
+
+      /* ---------- dots and clusters map (drawn from the API's own region data, no stored geometry) ---------- */
+      let cells = [],
+        links = [],
+        cLabels = [],
+        B = null,
+        F = null,
+        hoverIt = null,
+        lblMode = "hot";
+      try {
+        lblMode = localStorage.getItem("nlbl3") || "hot";
+      } catch (e) {}
+      const cv = $("map"),
+        tip = $("tip");
+      const hot = (o) =>
+        o === S.us || allySet.has(o) || napSet.has(o) || enemies.has(o);
+      const isOcc = (it) =>
+        it.s !== "grey" && core(it.r) && core(it.r) !== owner(it.r);
+      function prepMap() {
+        items = regions.map((r, idx) => ({ r, idx, s: "grey", d: "" }));
+        cells = [];
+        for (const it of items) {
+          const p = it.r.position;
+          if (Array.isArray(p) && p.length >= 2) {
+            const c = { it, x: +p[0] * 0.72, y: -+p[1] };
+            it.c = c;
+            cells.push(c);
+          }
+        }
+        const byId = new Map(cells.map((c) => [c.it.r._id ?? c.it.r.id, c]));
+        links = [];
+        for (const c of cells)
+          for (const n of c.it.r.neighbors || []) {
+            const o = byId.get(n);
+            if (o && c.it.idx < o.it.idx && Math.abs(c.x - o.x) < 30)
+              links.push([c, o]);
+          }
+        B = cells.length ? bnd(cells, 3) : null;
+        const m = new Map();
+        for (const c of cells) {
+          const o = owner(c.it.r);
+          if (!o) continue;
+          if (!m.has(o)) m.set(o, { o, n: 0, sx: 0, sy: 0, c: [] });
+          const e = m.get(o);
+          e.n++;
+          e.sx += c.x;
+          e.sy += c.y;
+          e.c.push(c);
+        }
+        cLabels = [...m.values()].map((e) => {
+          const mx = e.sx / e.n,
+            my = e.sy / e.n;
+          let b = e.c[0],
+            bd = 1e18;
+          for (const c of e.c) {
+            const d = (c.x - mx) ** 2 + (c.y - my) ** 2;
+            if (d < bd) {
+              bd = d;
+              b = c;
+            }
+          }
+          return { o: e.o, n: e.n, x: b.x, y: b.y };
+        });
+        $("diag").textContent = `Regions with a position: ${cells.length}/${
+          regions.length
+        } · owner field: ${
+          regions.filter((r) => owner(r)).length
+        } · core field: ${regions.filter((r) => core(r)).length}`;
+        view.k = 1;
+        view.x = 0;
+        view.y = 0;
+      }
+      function bnd(cs, pad) {
+        let x0 = 1e9,
+          y0 = 1e9,
+          x1 = -1e9,
+          y1 = -1e9;
+        for (const c of cs) {
+          if (c.x < x0) x0 = c.x;
+          if (c.x > x1) x1 = c.x;
+          if (c.y < y0) y0 = c.y;
+          if (c.y > y1) y1 = c.y;
+        }
+        return { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
+      }
+      function refresh() {
+        const a = ourAlliance();
+        allySet = new Set([
+          ...S.ally,
+          ...viaAlliances(S.allyA),
+          ...(a ? a._m : []),
+        ]);
+        allySet.delete(S.us);
+        napSet = new Set([...S.nap, ...viaAlliances(S.napA)]);
+        napSet.delete(S.us);
+        items.forEach((it) => ([it.s, it.d] = status(it.r)));
+        drawChips();
+        drawLegend();
+        drawList();
+        drawBattles();
+        draw();
+      }
+      function drawLegend() {
+        const n = {};
+        items.forEach((p) => (n[p.s] = (n[p.s] || 0) + 1));
+        const C = COL();
+        $("legend").innerHTML = ["red", "orange", "green", "blue", "grey"]
+          .map(
+            (k) =>
+              `<div class="pill ${
+                hide[k] ? "off" : ""
+              }" data-k="${k}"><i style="background:${C[k]}"></i>${LBL[k]} <b>${
+                n[k] || 0
+              }</b></div>`,
+          )
+          .join("");
+        $("legend")
+          .querySelectorAll(".pill")
+          .forEach(
+            (el) =>
+              (el.onclick = () => {
+                hide[el.dataset.k] = !hide[el.dataset.k];
+                drawLegend();
+                drawList();
+                draw();
+              }),
+          );
+      }
+      const rad = () => Math.max(2.4, Math.min(9, 3 * Math.sqrt(view.k)));
+      function draw() {
+        const dpr = devicePixelRatio || 1,
+          W = cv.clientWidth,
+          H = cv.clientHeight;
+        if (
+          cv.width !== Math.round(W * dpr) ||
+          cv.height !== Math.round(H * dpr)
+        ) {
+          cv.width = Math.round(W * dpr);
+          cv.height = Math.round(H * dpr);
+        }
+        const g = cv.getContext("2d");
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.clearRect(0, 0, W, H);
+        if (!B) return;
+        const top = Math.max(64, $("legend").offsetHeight + 24),
+          sc0 = Math.min(
+            (W - 72) / (B.x1 - B.x0),
+            (H - top - 34) / (B.y1 - B.y0),
+          ),
+          ox = (W - (B.x1 - B.x0) * sc0) / 2,
+          oy = top + (H - top - 34 - (B.y1 - B.y0) * sc0) / 2;
+        F = { sc0, ox, oy, top };
+        const X = (x) => ((x - B.x0) * sc0 + ox) * view.k + view.x,
+          Y = (y) => ((y - B.y0) * sc0 + oy) * view.k + view.y;
+        const C = COL(),
+          r = rad();
+        g.lineWidth = 0.7;
+        for (const [a, q] of links) {
+          if (hide[a.it.s] && hide[q.it.s]) continue;
+          const same = a.it.s === q.it.s;
+          g.strokeStyle = same ? C[a.it.s] : css("--line");
+          g.globalAlpha = same && a.it.s !== "grey" ? 0.35 : 0.5;
+          g.beginPath();
+          g.moveTo(X(a.x), Y(a.y));
+          g.lineTo(X(q.x), Y(q.y));
+          g.stroke();
+        }
+        for (const o of ["grey", "green", "orange", "red", "blue"]) {
+          if (hide[o]) continue;
+          for (const c of cells) {
+            if (c.it.s !== o) continue;
+            g.globalAlpha = o === "grey" ? 0.7 : 1;
+            g.fillStyle = C[o];
+            if (o !== "grey") {
+              g.shadowColor = C[o];
+              g.shadowBlur = 8;
+            } else g.shadowBlur = 0;
+            g.beginPath();
+            g.arc(X(c.x), Y(c.y), o === "grey" ? r * 0.85 : r, 0, 7);
+            g.fill();
+          }
+        }
+        g.shadowBlur = 0;
+        g.globalAlpha = 1;
+        g.fillStyle = css("--bg");
+        for (const c of cells) {
+          if (hide[c.it.s] || !isOcc(c.it)) continue;
+          g.beginPath();
+          g.arc(X(c.x), Y(c.y), r * 0.4, 0, 7);
+          g.fill();
+        }
+        drawBattleMarks(g, X, Y, r);
+        for (const it of [sel, hoverIt]) {
+          if (it && it.c) {
+            g.strokeStyle = css("--fg");
+            g.lineWidth = 2.5;
+            g.beginPath();
+            g.arc(X(it.c.x), Y(it.c.y), r + 3, 0, 7);
+            g.stroke();
+          }
+        }
+        if (lblMode !== "off") {
+          const placed = [];
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.lineJoin = "round";
+          const L = cLabels
+            .filter((l) => lblMode === "all" || hot(l.o))
+            .sort(
+              (a, b) =>
+                hot(b.o) - hot(a.o) ||
+                (b.o === S.us) - (a.o === S.us) ||
+                b.n - a.n,
+            );
+          for (const l of L) {
+            const t = cname(l.o);
+            if (!t) continue;
+            const x = X(l.x),
+              y = Y(l.y),
+              h = hot(l.o);
+            if (x < 0 || x > W || y < top || y > H) continue;
+            g.font = `${h ? 700 : 600} ${
+              h ? 13 : 12
+            }px Inter,ui-sans-serif,system-ui,sans-serif`;
+            const w = g.measureText(t).width + 8;
+            if (
+              placed.some(
+                (p) =>
+                  Math.abs(p.x - x) < (p.w + w) / 2 && Math.abs(p.y - y) < 15,
+              )
+            )
+              continue;
+            placed.push({ x, y, w });
+            g.lineWidth = 4;
+            g.strokeStyle = css("--bg");
+            g.strokeText(t, x, y);
+            g.fillStyle = h ? css("--fg") : css("--dim");
+            g.fillText(t, x, y);
+          }
+          g.textAlign = "start";
+          g.textBaseline = "alphabetic";
+        }
+      }
+
+      /* ---------- battles: automatic suggestion + manual override per battle ---------- */
+      S.bOver ??= {};
+      S.bMan ??= [];
+      S.incB ??= true;
+      S.bSide ??= {};
+      let battles = [],
+        bErr = "",
+        rbMap = null;
+      const regItem = (id) => {
+        if (!rbMap || rbMap.src !== items)
+          rbMap = {
+            src: items,
+            m: new Map(items.map((it) => [it.r._id ?? it.r.id, it])),
+          };
+        return rbMap.m.get(id);
+      };
+      const idOf = (v) => (v && typeof v === "object" ? v._id ?? v.id : v);
+      function normBattle(b) {
+        const att = idOf(
+          b.attackerCountry ??
+            b.attacker_country_id ??
+            b.attackerCountryId ??
+            b.attacker?.country ??
+            b.attacker?.countryId ??
+            b.attacker?.country_id,
+        );
+        const def = idOf(
+          b.defenderCountry ??
+            b.defender_country_id ??
+            b.defenderCountryId ??
+            b.defender?.country ??
+            b.defender?.countryId ??
+            b.defender?.country_id,
+        );
+        const reg = idOf(
+          b.defender?.region ??
+            b.region ??
+            b.defenderRegion ??
+            b.defender_region_id ??
+            b.regionId,
+        );
+        const id = b._id ?? b.id;
+        if (!id || (!att && !def)) return null;
+        return { id, reg, att, def };
+      }
+      async function loadBattles() {
+        battles = [];
+        bErr = "";
+        let cursor,
+          first = null;
+        try {
+          for (let i = 0; i < 10; i++) {
+            const d = await call("battle.getBattles", {
+              isActive: true,
+              limit: 50,
+              ...(cursor ? { cursor } : {}),
+            });
+            const it = Array.isArray(d) ? d : d.items ?? d.battles ?? [];
+            if (!first && it[0]) first = it[0];
+            for (const b of it) {
+              if (b.isActive === false) continue;
+              const n = normBattle(b);
+              if (n) battles.push(n);
+            }
+            cursor = d.nextCursor ?? d.cursor;
+            if (!cursor || !it.length) break;
+          }
+          const keep = new Set([
+            ...battles.map((b) => b.id),
+            ...S.bMan.map((b) => b.id),
+          ]);
+          for (const k of Object.keys(S.bOver))
+            if (!keep.has(k)) delete S.bOver[k];
+          for (const k of Object.keys(S.bSide))
+            if (!keep.has(k)) delete S.bSide[k];
+          save();
+        } catch (e) {
+          bErr = e.message;
+        }
+        $("braw").textContent = first ? JSON.stringify(first, null, 1) : "";
+      }
+      const allBattles = () => [...battles, ...S.bMan];
+      const bSide = (o) =>
+        o === S.us || allySet.has(o)
+          ? "ally"
+          : napSet.has(o)
+          ? "nap"
+          : enemies.has(o)
+          ? "enemy"
+          : "other";
+      function autoState(b) {
+        const a = bSide(b.att),
+          d = bSide(b.def),
+          has = (x) => a === x || d === x;
+        if (has("ally"))
+          return (a === "ally" && d === "ally") || has("nap")
+            ? "block"
+            : "clear";
+        if (has("enemy")) return has("nap") ? "caution" : "clear";
+        if (has("nap")) return a === "nap" && d === "nap" ? "block" : "caution";
+        return "none";
+      }
+      const bState = (b) => S.bOver[b.id] ?? autoState(b);
+      function autoSide(b) {
+        const a = bSide(b.att),
+          d = bSide(b.def);
+        if (a === "ally" && d !== "ally") return "att";
+        if (d === "ally" && a !== "ally") return "def";
+        if (a === "enemy" && d !== "enemy") return "def";
+        if (d === "enemy" && a !== "enemy") return "att";
+        return "either";
+      }
+      const bFor = (b) => S.bSide[b.id] ?? autoSide(b);
+      const forName = (b) => {
+        const k = bFor(b);
+        return k === "att" ? cname(b.att) : k === "def" ? cname(b.def) : "";
+      };
+      const bName = (b) => regItem(b.reg)?.r.name || "Unknown region";
+      const bSides = (b) => `${cname(b.att) || "?"} vs ${cname(b.def) || "?"}`;
+      const BHEX = {
+        clear: "#3ddc84",
+        caution: "#ff9f43",
+        block: "#ff4d5e",
+        none: "#e8eaf0",
+      };
+      const BMETA = {
+        clear: ["Cleared", "good to fight, take contracts", "var(--green)"],
+        caution: ["Caution", "check with your ministry first", "var(--orange)"],
+        block: ["Do not contest", "don't fight here", "var(--red)"],
+        none: ["No guidance", "not in the orders", "var(--dim)"],
+      };
+      const BSHORT = {
+        clear: "Cleared",
+        caution: "Caution",
+        block: "No contest",
+        none: "None",
+      };
+      function drawBattleMarks(g, X, Y, r) {
+        for (const b of allBattles()) {
+          const it = regItem(b.reg);
+          if (!it || !it.c) continue;
+          const st = bState(b),
+            x = X(it.c.x),
+            y = Y(it.c.y);
+          g.save();
+          g.lineWidth = st === "none" ? 1.5 : 3;
+          g.strokeStyle = st === "none" ? css("--fg") : BHEX[st];
+          g.globalAlpha = st === "none" ? 0.7 : 1;
+          g.setLineDash(st === "caution" || st === "none" ? [5, 4] : []);
+          g.beginPath();
+          g.arc(x, y, r + 6, 0, 7);
+          g.stroke();
+          if (st === "block") {
+            g.setLineDash([]);
+            const d = (r + 6) * 0.72;
+            g.beginPath();
+            g.moveTo(x - d, y + d);
+            g.lineTo(x + d, y - d);
+            g.stroke();
+          }
+          g.restore();
+        }
+      }
+      function drawBattles() {
+        const all = allBattles();
+        $("bcount").textContent = all.length || "";
+        const g = { clear: [], caution: [], block: [], none: [] };
+        all.forEach((b) => g[bState(b)].push(b));
+        const row = (b) => {
+          const st = bState(b),
+            by = S.bOver[b.id] !== undefined || S.bSide[b.id] !== undefined,
+            fk = bFor(b);
+          return `<div class="brow" data-id="${
+            b.id
+          }"><div class="bt"><a data-go>${esc(bName(b))}</a> <small>(${esc(
+            bSides(b),
+          )})</small></div>
+<div class="seg">${["clear", "caution", "block", "none"]
+            .map(
+              (k) =>
+                `<button data-s="${k}" class="${
+                  k === st ? "on " + k : ""
+                }" title="${BMETA[k][0]}">${BSHORT[k]}</button>`,
+            )
+            .join("")}</div>
+${
+  st === "clear"
+    ? `<div class="fw"><span>Fight for</span>${[
+        ["att", cname(b.att) || "?"],
+        ["def", cname(b.def) || "?"],
+        ["either", "Either side"],
+      ]
+        .map(
+          ([k, n]) =>
+            `<button data-side="${k}" class="${k === fk ? "on" : ""}">${esc(
+              n,
+            )}</button>`,
+        )
+        .join("")}</div>`
+    : ""
+}
+<div class="bm">${
+            by
+              ? "Set by hand · <a data-auto>reset to auto</a>"
+              : "Set automatically"
+          }${b.manual ? " · <a data-del>remove</a>" : ""}</div></div>`;
+        };
+        $("brows").innerHTML = all.length
+          ? ["clear", "caution", "block", "none"]
+              .filter((k) => g[k].length)
+              .map(
+                (k) =>
+                  `<div class="bgrp"><div class="bh"><i style="background:${
+                    BMETA[k][2]
+                  }"></i><b>${BMETA[k][0]}</b><span>${BMETA[k][1]}</span><em>${
+                    g[k].length
+                  }</em></div>${g[k]
+                    .sort((x, y) => bName(x).localeCompare(bName(y)))
+                    .map(row)
+                    .join("")}</div>`,
+              )
+              .join("")
+          : `<div class="sub" style="padding:10px">${
+              bErr
+                ? "Could not load battles (" +
+                  esc(bErr) +
+                  "). You can add them by hand below."
+                : "No active battles found."
+            }</div>`;
+      }
+      $("brows").onclick = (e) => {
+        const row = e.target.closest(".brow");
+        if (!row) return;
+        const id = row.dataset.id,
+          b = allBattles().find((x) => x.id === id);
+        if (!b) return;
+        if (e.target.dataset.s) {
+          S.bOver[id] = e.target.dataset.s;
+        } else if (e.target.dataset.side) {
+          S.bSide[id] = e.target.dataset.side;
+        } else if (e.target.hasAttribute("data-auto")) {
+          delete S.bOver[id];
+          delete S.bSide[id];
+        } else if (e.target.hasAttribute("data-del")) {
+          S.bMan = S.bMan.filter((x) => x.id !== id);
+          delete S.bOver[id];
+          delete S.bSide[id];
+        } else if (e.target.hasAttribute("data-go")) {
+          const it = regItem(b.reg);
+          if (it) select(it, true);
+          return;
+        } else return;
+        save();
+        drawBattles();
+        draw();
+      };
+      document.querySelectorAll(".lt").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll(".lt")
+              .forEach((x) => x.classList.toggle("on", x === b));
+            $("regPanel").hidden = b.dataset.t !== "regions";
+            $("bPanel").hidden = b.dataset.t !== "battles";
+          }),
+      );
+      function fillBattleForm() {
+        $("regList").innerHTML = regions
+          .map((r) => `<option value="${esc(r.name || "")}">`)
+          .join("");
+        const o =
+          '<option value="">Pick…</option>' +
+          countries
+            .map((c) => `<option value="${cid(c)}">${esc(c.name)}</option>`)
+            .join("");
+        $("bAtt").innerHTML = o;
+        $("bDef").innerHTML = o;
+      }
+      $("bAdd").onclick = () => {
+        const nm = $("bReg").value.trim().toLowerCase(),
+          it = items.find((i) => (i.r.name || "").toLowerCase() === nm),
+          att = $("bAtt").value,
+          def = $("bDef").value,
+          m = $("bAddMsg");
+        if (!it) {
+          m.textContent = "Pick a region from the list.";
+          return;
+        }
+        if (!att || !def || att === def) {
+          m.textContent = "Choose two different countries.";
+          return;
+        }
+        S.bMan.push({
+          id: "m" + Date.now(),
+          reg: it.r._id ?? it.r.id,
+          att,
+          def,
+          manual: true,
+        });
+        save();
+        m.textContent = "Added.";
+        $("bReg").value = "";
+        drawBattles();
+        draw();
+      };
+      function battleText() {
+        if (!S.incB) return [];
+        const g = { clear: [], caution: [], block: [] };
+        for (const b of allBattles()) {
+          const st = bState(b);
+          if (g[st]) g[st].push(b);
+        }
+        if (!g.clear.length && !g.caution.length && !g.block.length) return [];
+        const out = ["⚔️ **ACTIVE BATTLES**"],
+          line = (b) => {
+            const f = forName(b);
+            return (
+              `• ${bName(b)} (${bSides(b)})` +
+              (bState(b) === "clear"
+                ? f
+                  ? ` — fight for **${f}**`
+                  : " — either side"
+                : "")
+            );
+          };
+        const sec = (k, h) => {
+          if (g[k].length)
+            out.push(
+              h,
+              ...g[k]
+                .sort((x, y) => bName(x).localeCompare(bName(y)))
+                .map(line),
+            );
+        };
+        sec("clear", "✅ **Cleared** (good to fight, take contracts)");
+        sec("caution", "⚠️ **Caution** (check with your ministry first)");
+        sec("block", "⛔ **Do not contest** (don't fight here)");
+        return out;
+      }
+      const battleCells = () =>
+        S.incB
+          ? allBattles()
+              .map((b) => regItem(b.reg))
+              .filter((it) => it && it.c)
+              .map((it) => it.c)
+          : [];
+
+      /* ---------- regions list ---------- */
+      function drawList() {
+        const q = $("q").value.trim().toLowerCase(),
+          C = COL(),
+          g = { red: [], orange: [], green: [], blue: [], grey: [] };
+        for (const p of items) {
+          if (hide[p.s]) continue;
+          const nm = p.r.name || p.r.code || "",
+            on = cname(owner(p.r));
+          if (q && !(nm + " " + on).toLowerCase().includes(q)) continue;
+          g[p.s].push([on, nm, p]);
+        }
+        $("rows").innerHTML =
+          ["red", "orange", "green", "blue", "grey"]
+            .filter((k) => g[k].length)
+            .map((k) => {
+              g[k].sort(
+                (a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]),
+              );
+              return (
+                `<details data-k="${k}" ${
+                  q || openG[k] ? "open" : ""
+                }><summary><i style="background:${C[k]}"></i>${LBL[k]}<b>${
+                  g[k].length
+                }</b></summary>` +
+                g[k]
+                  .map(
+                    ([on, nm, p]) =>
+                      `<div class="rr ${p === sel ? "sel" : ""}" data-i="${
+                        p.idx
+                      }"><span>${nm}</span><small>${on}${
+                        p.d && k !== "blue" ? " · " + p.d : ""
+                      }</small></div>`,
+                  )
+                  .join("") +
+                "</details>"
+              );
+            })
+            .join("") ||
+          '<div class="sub" style="padding:10px">No regions match.</div>';
+        $("rows")
+          .querySelectorAll("details")
+          .forEach(
+            (d) =>
+              (d.ontoggle = () => {
+                if (!q) openG[d.dataset.k] = d.open;
+              }),
+          );
+      }
+      $("q").oninput = drawList;
+      $("rows").onclick = (e) => {
+        const r = e.target.closest(".rr");
+        if (r) select(items[+r.dataset.i], true);
+      };
+      function select(it, zoom) {
+        sel = it;
+        if (zoom && it.c && F && B) {
+          const W = cv.clientWidth,
+            H = cv.clientHeight,
+            sx = (it.c.x - B.x0) * F.sc0 + F.ox,
+            sy = (it.c.y - B.y0) * F.sc0 + F.oy,
+            k = 9;
+          view.k = k;
+          view.x = W / 2 - sx * k;
+          view.y = F.top + (H - F.top - 34) / 2 - sy * k;
+        }
+        draw();
+        drawList();
+      }
+
+      /* ---------- interaction ---------- */
+      const nearestIt = (wx, wy, max) => {
+        let b = null,
+          bd = max * max;
+        for (const c of cells) {
+          if (hide[c.it.s]) continue;
+          const d = (c.x - wx) ** 2 + (c.y - wy) ** 2;
+          if (d < bd) {
+            bd = d;
+            b = c.it;
+          }
+        }
+        return b;
+      };
+      let drag = null,
+        moved = 0;
+      cv.onmousedown = (e) => {
+        drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+        moved = 0;
+        cv.classList.add("drag");
+      };
+      addEventListener("mouseup", () => {
+        if (drag && moved < 4 && hoverIt) select(hoverIt);
+        drag = null;
+        cv.classList.remove("drag");
+      });
+      addEventListener("mousemove", (e) => {
+        if (drag) {
+          moved = Math.max(
+            moved,
+            Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y),
+          );
+          view.x = drag.vx + e.clientX - drag.x;
+          view.y = drag.vy + e.clientY - drag.y;
+          draw();
+          return;
+        }
+        if (e.target !== cv || !F) return;
+        const r = cv.getBoundingClientRect(),
+          x = e.clientX - r.left,
+          y = e.clientY - r.top,
+          sc = F.sc0 * view.k;
+        const wx = ((x - view.x) / view.k - F.ox) / F.sc0 + B.x0,
+          wy = ((y - view.y) / view.k - F.oy) / F.sc0 + B.y0;
+        const it = nearestIt(wx, wy, 11 / sc);
+        if (it !== hoverIt) {
+          hoverIt = it;
+          draw();
+        }
+        if (!it) {
+          tip.style.display = "none";
+          return;
+        }
+        const rg = it.r;
+        tip.style.display = "block";
+        tip.style.left = Math.min(x + 14, r.width - 200) + "px";
+        tip.style.top = y + 14 + "px";
+        tip.innerHTML = `<b>${rg.name || rg.code}</b><span>Held by ${cname(
+          owner(rg),
+        )}</span><span>Core of ${cname(core(rg))}</span><span style="color:${
+          COL()[it.s]
+        }">${LBL[it.s]}${it.d ? " · " + it.d : ""}</span>`;
+      });
+      cv.onmouseleave = () => {
+        if (hoverIt) {
+          hoverIt = null;
+          draw();
+        }
+        tip.style.display = "none";
+      };
+      cv.ondblclick = () => {
+        view.k = 1;
+        view.x = 0;
+        view.y = 0;
+        sel = null;
+        draw();
+        drawList();
+      };
+      cv.onwheel = (e) => {
+        e.preventDefault();
+        const r = cv.getBoundingClientRect(),
+          x = e.clientX - r.left,
+          y = e.clientY - r.top;
+        const k = Math.max(
+            0.8,
+            Math.min(40, view.k * Math.exp(-e.deltaY * 0.0015)),
+          ),
+          f = k / view.k;
+        view.x = x - (x - view.x) * f;
+        view.y = y - (y - view.y) * f;
+        view.k = k;
+        draw();
+      };
+      $("lblT").value = lblMode;
+      $("lblT").onchange = (e) => {
+        lblMode = e.target.value;
+        try {
+          localStorage.setItem("nlbl3", lblMode);
+        } catch (err) {}
+        draw();
+      };
+
+      /* ===== Share to Discord ===== */
+      S.title ??= "Standing Orders";
+      if (S.title === "Targeting orders" || S.title === "Standing orders")
+        S.title = "Standing Orders";
+      S.note ??= "";
+      if (
+        [
+          "Not listed? Check with your ministry first.",
+          "Anything not listed has no agreement. Check with your ministry before attacking.",
+        ].includes(S.note)
+      )
+        S.note = "";
+      S.crop ??= "fit";
+      S.mode ??= "short";
+      S.lblImg2 ??= "hot";
+      S.wh ??= "";
+      const HEX = {
+        red: "#ff4d5e",
+        orange: "#ff9f43",
+        green: "#3ddc84",
+        blue: "#4da3ff",
+        grey: "#506795",
+        bg: "#080d16",
+        line: "#20293c",
+        fg: "#fafbf9",
+        dim: "#98a1b3",
+      };
+      const FONT = "'Segoe UI',Helvetica,Arial,sans-serif";
+      const esc = (s) =>
+        String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      const rname = (it) => it.r.name || it.r.code || "Unnamed";
+      let shareMsgs = [],
+        shareMd = [],
+        imgBlob = null,
+        imgUrl = null,
+        shTimer = null;
+
+      function intel() {
+        const by = (arr) => {
+          const m = new Map();
+          for (const it of arr) {
+            const o = owner(it.r);
+            if (!m.has(o)) m.set(o, []);
+            m.get(o).push(it);
+          }
+          return [...m]
+            .map(([o, a]) => ({
+              o,
+              name: cname(o) || "Unknown",
+              a: a.sort((x, y) => rname(x).localeCompare(rname(y))),
+            }))
+            .sort((x, y) => x.name.localeCompare(y.name));
+        };
+        const g = { red: [], orange: [], green: [] };
+        items.forEach((it) => {
+          if (g[it.s]) g[it.s].push(it);
+        });
+        const occM = new Map();
+        for (const it of g.orange.filter(
+          (i) => i.d === "Core of NAP, occupied",
+        )) {
+          const k = core(it.r) + "|" + owner(it.r);
+          if (!occM.has(k))
+            occM.set(k, {
+              coreName: cname(core(it.r)) || "Unknown",
+              holder: cname(owner(it.r)) || "Unknown",
+              a: [],
+            });
+          occM.get(k).a.push(it);
+        }
+        const occ = [...occM.values()].sort((x, y) =>
+          x.coreName.localeCompare(y.coreName),
+        );
+        occ.forEach((c) =>
+          c.a.sort((x, y) => rname(x).localeCompare(rname(y))),
+        );
+        const eoM = new Map();
+        for (const it of items.filter((i) => i.d === "Enemy core, occupied")) {
+          const k = core(it.r) + "|" + owner(it.r);
+          if (!eoM.has(k))
+            eoM.set(k, {
+              coreName: cname(core(it.r)) || "Unknown",
+              holder: cname(owner(it.r)) || "Unknown",
+              a: [],
+            });
+          eoM.get(k).a.push(it);
+        }
+        const enemyOcc = [...eoM.values()].sort((x, y) =>
+          x.coreName.localeCompare(y.coreName),
+        );
+        enemyOcc.forEach((c) =>
+          c.a.sort((x, y) => rname(x).localeCompare(rname(y))),
+        );
+        const held = new Map(),
+          known = new Set();
+        for (const it of items) {
+          const o = owner(it.r),
+            c = core(it.r);
+          if (o) {
+            known.add(o);
+            if (!held.has(o)) held.set(o, []);
+            held.get(o).push(it);
+          }
+          if (c) known.add(c);
+        }
+        const fromSet = (set, skip, st = "red") =>
+          [...set]
+            .filter((o) => known.has(o) && !(skip && skip.has(o)))
+            .map((o) => {
+              const a = (held.get(o) || [])
+                  .filter((i) =>
+                    st === "red"
+                      ? i.d === "Ally" || i.d === "NAP, core"
+                      : i.s === st,
+                  )
+                  .sort((x, y) => rname(x).localeCompare(rname(y))),
+                name = cname(o) || "Unknown";
+              return {
+                o,
+                name,
+                a,
+                label: a.length
+                  ? name
+                  : name +
+                    ((held.get(o) || []).length
+                      ? st === "green"
+                        ? " (no attackable regions)"
+                        : " (core occupied)"
+                      : " (fully occupied)"),
+              };
+            })
+            .sort((x, y) => x.name.localeCompare(y.name));
+        return {
+          redAlly: fromSet(allySet),
+          redNap: fromSet(napSet, allySet),
+          nonCore: by(g.orange.filter((i) => i.d !== "Core of NAP, occupied")),
+          occ,
+          enemyOcc,
+          green: fromSet(
+            enemies,
+            new Set([...allySet, ...napSet, S.us]),
+            "green",
+          ),
+        };
+      }
+      /* ---------- Discord message: Components V2 (container, sections with icons, separators) ---------- */
+      const ICON = {
+        head: "https://github.com/jimmcfierce/warera-standing-orders/blob/main/6981408.png?raw=true",
+        red: "https://github.com/jimmcfierce/warera-standing-orders/blob/main/10275344.png?raw=true",
+        orange:
+          "https://github.com/jimmcfierce/warera-standing-orders/blob/ef49d4e3bc8f1e0f894a4d432e3fae72fb84cdd1/10275615.png?raw=true",
+        green:
+          "https://github.com/jimmcfierce/warera-standing-orders/blob/main/10275336.png?raw=true",
+      };
+      const ACCENT = 1168483,
+        MAXCH = 3900,
+        MAXN = 36;
+      const tdisp = (c) => ({ type: 10, content: c });
+      const sepC = () => ({ type: 14, divider: true, spacing: 2 });
+      const sectC = (text, url, desc) => ({
+        type: 9,
+        components: [tdisp(text)],
+        accessory: {
+          type: 11,
+          media: { url },
+          ...(desc ? { description: desc } : {}),
+          spoiler: false,
+        },
+      });
+      function splitLine(l, max) {
+        const p = [];
+        while (l.length > max) {
+          let c = l.lastIndexOf(", ", max);
+          if (c < max / 3) c = max;
+          p.push(l.slice(0, c + 1).trimEnd());
+          l = "↳ " + l.slice(c + (l[c] === "," ? 2 : 0)).trimStart();
+        }
+        p.push(l);
+        return p;
+      }
+      function pieces(lines, max = 3300) {
+        const out = [];
+        let cur = "";
+        for (const l of lines.flatMap((x) => splitLine(x, max))) {
+          if (cur && (cur + "\n" + l).length > max) {
+            out.push(cur);
+            cur = l;
+          } else cur = cur ? cur + "\n" + l : l;
+        }
+        if (cur) out.push(cur);
+        return out;
+      }
+      function battleBlocks() {
+        if (!S.incB) return [];
+        const g = { clear: [], caution: [], block: [] };
+        for (const b of allBattles()) {
+          const st = bState(b);
+          if (g[st]) g[st].push(b);
+        }
+        const by = (x, y) => bName(x).localeCompare(bName(y));
+        const meta = [
+          ["clear", "Cleared", "Good to fight, take contracts"],
+          ["caution", "Caution", "Check with govt first"],
+          ["block", "Do not contest", "Don't fight here"],
+        ];
+        const line = (b) =>
+          `- ${bName(b)} (${bSides(b)})` +
+          (bState(b) === "clear"
+            ? forName(b)
+              ? ` — fight for **${forName(b)}**`
+              : " — either side"
+            : "");
+        const out = [];
+        for (const [k, h, sub] of meta)
+          if (g[k].length)
+            out.push(
+              `## ${h}\n**${sub}**\n${g[k].sort(by).map(line).join("\n")}`,
+            );
+        if (out.length) out[0] = "# Active battles\n" + out[0];
+        return out;
+      }
+      function buildGroups() {
+        const I = intel(),
+          mode = S.mode,
+          ts = Math.floor(Date.now() / 1000),
+          regs = (a) => a.map(rname).join(", ");
+        const byName = (a, b) => a.localeCompare(b),
+          nm = (a) =>
+            a
+              .map((c) => c.name)
+              .sort(byName)
+              .join(", "),
+          uniq = (a) => [...new Set(a)].sort(byName).join(", ");
+        const enemyLand = I.green.filter((c) => c.a.length),
+          G = [];
+        const head = [
+          sectC(
+            `# ${S.title || "Standing Orders"}\n**${
+              cname(S.us) || "Our nation"
+            }** · updated <t:${ts}:R>`,
+            ICON.head,
+            "standing orders",
+          ),
+          ...battleBlocks().map(tdisp),
+        ];
+        G.push(head);
+        const add = (lines, icon) => {
+          const p = pieces(lines);
+          G.push([sectC(p[0], icon), ...p.slice(1).map(tdisp)]);
+        };
+        if (I.redAlly.length || I.redNap.length || I.enemyOcc.length) {
+          const L = ["## DO NOT ATTACK"];
+          if (I.redAlly.length) {
+            L.push(`- **Allies, all territories:** ${nm(I.redAlly)}`);
+            if (mode === "all")
+              for (const c of I.redAlly)
+                if (c.a.length) L.push(`  - **${c.name}:** ${regs(c.a)}`);
+          }
+          if (I.redNap.length) {
+            L.push(`- **NAP partners, core territories:** ${nm(I.redNap)}`);
+            if (mode === "all")
+              for (const c of I.redNap)
+                if (c.a.length) L.push(`  - **${c.name}:** ${regs(c.a)}`);
+          }
+          if (I.enemyOcc.length) {
+            L.push(
+              `- **Enemy territories held by others:** ${uniq(
+                I.enemyOcc.map((c) => c.coreName),
+              )}`,
+            );
+            if (mode !== "short")
+              for (const c of I.enemyOcc)
+                L.push(
+                  `  - **${c.coreName}** held by **${c.holder}:** ${regs(c.a)}`,
+                );
+          }
+          add(L, ICON.red);
+        }
+        if (I.nonCore.length || I.occ.length) {
+          const L = ["## ATTACK WITH CAUTION"];
+          if (I.nonCore.length) {
+            L.push(`- NAP partners, conquered territories: ${nm(I.nonCore)}`);
+            if (mode !== "short")
+              for (const c of I.nonCore)
+                L.push(`  - **${c.name}:** ${regs(c.a)}`);
+          }
+          if (I.occ.length) {
+            const m = I.occ.reduce((o, c) => {
+              (o[c.coreName] ??= []).push(c.holder);
+              return o;
+            }, {});
+            L.push(
+              `- NAP partners' core territories held by others: ${Object.entries(
+                m,
+              )
+                .sort((x, y) => byName(x[0], y[0]))
+                .map(([k, v]) => `${k} (by ${v.sort(byName).join(", ")})`)
+                .join(", ")}`,
+            );
+            if (mode !== "short")
+              for (const c of I.occ)
+                L.push(
+                  `  - **${c.coreName}** held by **${c.holder}:** ${regs(c.a)}`,
+                );
+          }
+          add(L, ICON.orange);
+        }
+        if (enemyLand.length) {
+          const L = [
+            "## ATTACK FREELY",
+            `- Territories held by our enemies: ${nm(enemyLand)}`,
+          ];
+          if (mode !== "short")
+            for (const c of enemyLand)
+              L.push(`  - **${c.name}:** ${regs(c.a)}`);
+          add(L, ICON.green);
+        }
+        if (G.length === 1 && head.length === 1)
+          G[0].push(tdisp("No pacts or enemies set yet."));
+        const note = (S.note || "").trim();
+        if (note) G.push([tdisp("-# " + note.replace(/\n/g, " "))]);
+        return G;
+      }
+      const cCount = (c) => (c.type === 9 ? 2 + c.components.length : 1);
+      const cChars = (c) =>
+        c.type === 9
+          ? c.components.reduce((t, x) => t + x.content.length, 0)
+          : c.type === 10
+          ? c.content.length
+          : 0;
+      function packMessages(G) {
+        const msgs = [];
+        let cur = null;
+        const open = () => {
+          cur = { comps: [], chars: 0, n: 1 };
+          msgs.push(cur);
+        };
+        G.forEach((grp, gi) =>
+          grp.forEach((c, ci) => {
+            const needSep = ci === 0 && gi > 0,
+              ch = cChars(c),
+              n = cCount(c) + (needSep ? 1 : 0);
+            if (!cur || cur.chars + ch > MAXCH || cur.n + n > MAXN) {
+              open();
+              if (cur.comps.length === 0 && needSep) {
+                /* no leading separator in a new message */
+              }
+            } else if (needSep) {
+              cur.comps.push(sepC());
+              cur.n++;
+            }
+            cur.comps.push(c);
+            cur.chars += ch;
+            cur.n += cCount(c);
+          }),
+        );
+        if (msgs.length > 1)
+          msgs.forEach((m, i) => {
+            m.comps.push(tdisp(`-# part ${i + 1} of ${msgs.length}`));
+            m.chars += 20;
+          });
+        return msgs.map((m) => ({
+          chars: m.chars,
+          container: { type: 17, accent_color: ACCENT, components: m.comps },
+        }));
+      }
+      const mdBlocks = (G) =>
+        G.flat()
+          .map((c) =>
+            c.type === 9
+              ? c.components.map((x) => x.content).join("\n")
+              : c.type === 10
+              ? c.content
+              : "",
+          )
+          .filter(Boolean);
+      function chunkMd(blocks) {
+        const out = [];
+        let cur = "";
+        for (const b of blocks) {
+          if (b.length <= 1850) {
+            if (cur && (cur + "\n\n" + b).length > 1850) {
+              out.push(cur);
+              cur = b;
+            } else cur = cur ? cur + "\n\n" + b : b;
+            continue;
+          }
+          for (const l of b.split("\n").flatMap((x) => splitLine(x, 1700))) {
+            if (cur && (cur + "\n" + l).length > 1850) {
+              out.push(cur);
+              cur = l;
+            } else cur = cur ? cur + "\n" + l : l;
+          }
+        }
+        if (cur) out.push(cur);
+        return out.length > 1
+          ? out.map((c, i) => c + `\n-# part ${i + 1} of ${out.length}`)
+          : out;
+      }
+      function postJson(m, withImage) {
+        const comps = [...m.container.components];
+        if (withImage)
+          comps.splice(1, 0, {
+            type: 12,
+            items: [{ media: { url: "attachment://standing-orders.png" } }],
+          });
+        return {
+          flags: 32768,
+          components: [{ ...m.container, components: comps }],
+          allowed_mentions: { parse: [] },
+        };
+      }
+      /* tiny markdown preview so ministers can see roughly how it will look */
+      function mdHtml(t) {
+        const inl = (x) =>
+          esc(x)
+            .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+            .replace(/&lt;t:\d+:[a-zA-Z]&gt;/g, "just now");
+        let out = "",
+          open = 0;
+        const close = () => {
+          while (open > 0) {
+            out += "</ul>";
+            open--;
+          }
+        };
+        for (const l of t.split("\n")) {
+          let m;
+          if ((m = l.match(/^(\s*)- (.*)$/))) {
+            const d = Math.floor(m[1].length / 2) + 1;
+            while (open < d) {
+              out += "<ul>";
+              open++;
+            }
+            while (open > d) {
+              out += "</ul>";
+              open--;
+            }
+            out += `<li>${inl(m[2])}</li>`;
+            continue;
+          }
+          close();
+          if (l.startsWith("# ")) out += `<h1>${inl(l.slice(2))}</h1>`;
+          else if (l.startsWith("## ")) out += `<h2>${inl(l.slice(3))}</h2>`;
+          else if (l.startsWith("-# "))
+            out += `<small>${inl(l.slice(3))}</small>`;
+          else out += `<p>${inl(l)}</p>`;
+        }
+        close();
+        return out;
+      }
+      const previewHtml = (m) =>
+        `<div class="dc"><i></i><div class="in">` +
+        m.container.components
+          .map((c) =>
+            c.type === 9
+              ? `<div class="sec"><div>${c.components
+                  .map((x) => mdHtml(x.content))
+                  .join("")}</div><img src="${
+                  c.accessory.media.url
+                }" alt=""></div>`
+              : c.type === 10
+              ? mdHtml(c.content)
+              : c.type === 14
+              ? "<hr>"
+              : "",
+          )
+          .join("") +
+        `</div></div>`;
+
+      /* ---------- image ---------- */
+      function buildSVG() {
+        const W = 1280,
+          H = 720,
+          set =
+            S.crop === "fit"
+              ? cells.filter((c) => c.it.s !== "grey").concat(battleCells())
+              : [],
+          bb = bnd(set.length ? set : cells, 0);
+        const px = Math.max((bb.x1 - bb.x0) * 0.06, 2),
+          py = Math.max((bb.y1 - bb.y0) * 0.06, 2);
+        let vx = bb.x0 - px,
+          vy = bb.y0 - py,
+          vw = Math.max(bb.x1 - bb.x0 + 2 * px, 20),
+          vh = Math.max(bb.y1 - bb.y0 + 2 * py, (20 * H) / W);
+        const ar = W / H;
+        if (vw / vh < ar) {
+          const n = vh * ar;
+          vx -= (n - vw) / 2;
+          vw = n;
+        } else {
+          const n = vw / ar;
+          vy -= (n - vh) / 2;
+          vh = n;
+        }
+        const u = vw / W,
+          zf = (B.x1 - B.x0) / vw,
+          R = Math.max(4.5, Math.min(10, 4.8 * Math.sqrt(zf))) * u,
+          fx = (n) => n.toFixed(2);
+        const inV = (c) =>
+          c.x > vx - 5 &&
+          c.x < vx + vw + 5 &&
+          c.y > vy - 5 &&
+          c.y < vy + vh + 5;
+        let lk = "";
+        for (const [a, q] of links) {
+          if (!inV(a) && !inV(q)) continue;
+          const same = a.it.s === q.it.s,
+            col = same ? HEX[a.it.s] : HEX.line;
+          lk += `<line x1="${fx(a.x)}" y1="${fx(a.y)}" x2="${fx(q.x)}" y2="${fx(
+            q.y,
+          )}" stroke="${col}" stroke-opacity="${
+            same && a.it.s !== "grey" ? 0.4 : 0.55
+          }"/>`;
+        }
+        let dots = "",
+          glow = "",
+          holes = "";
+        for (const c of cells) {
+          if (!inV(c)) continue;
+          const s = c.it.s,
+            r = s === "grey" ? R * 0.85 : R;
+          if (s !== "grey")
+            glow += `<circle cx="${fx(c.x)}" cy="${fx(c.y)}" r="${fx(
+              R * 1.8,
+            )}" fill="${HEX[s]}" fill-opacity=".2"/>`;
+          dots += `<circle cx="${fx(c.x)}" cy="${fx(c.y)}" r="${fx(r)}" fill="${
+            HEX[s]
+          }" fill-opacity="${s === "grey" ? 0.75 : 1}"/>`;
+          if (isOcc(c.it))
+            holes += `<circle cx="${fx(c.x)}" cy="${fx(c.y)}" r="${fx(
+              R * 0.4,
+            )}" fill="${HEX.bg}"/>`;
+        }
+        let marks = "";
+        if (S.incB)
+          for (const b of allBattles()) {
+            const it = regItem(b.reg),
+              st = bState(b);
+            if (!it || !it.c || st === "none" || !inV(it.c)) continue;
+            const x = it.c.x,
+              y = it.c.y,
+              rr = R + 8 * u,
+              col = BHEX[st];
+            marks += `<circle cx="${fx(x)}" cy="${fx(y)}" r="${fx(
+              rr,
+            )}" fill="none" stroke="${col}" stroke-width="${fx(4.5 * u)}"${
+              st === "caution"
+                ? ` stroke-dasharray="${fx(7 * u)} ${fx(5 * u)}"`
+                : ""
+            }/>`;
+            if (st === "block") {
+              const d = rr * 0.72;
+              marks += `<line x1="${fx(x - d)}" y1="${fx(y + d)}" x2="${fx(
+                x + d,
+              )}" y2="${fx(y - d)}" stroke="${col}" stroke-width="${fx(
+                4.5 * u,
+              )}"/>`;
+            }
+          }
+        let lab = "";
+        if (S.lblImg2 !== "off") {
+          const placed = [];
+          const L = cLabels
+            .filter((l) => S.lblImg2 === "all" || hot(l.o))
+            .sort(
+              (a, b) =>
+                hot(b.o) - hot(a.o) ||
+                (b.o === S.us) - (a.o === S.us) ||
+                b.n - a.n,
+            );
+          for (const l of L) {
+            if (l.x < vx || l.x > vx + vw || l.y < vy || l.y > vy + vh)
+              continue;
+            const t = cname(l.o);
+            if (!t) continue;
+            const h = hot(l.o),
+              fs = h ? 30 : 24,
+              x = (l.x - vx) / u,
+              y = (l.y - vy) / u,
+              w = t.length * fs * 0.56 + 10;
+            if (
+              x - w / 2 < 0 ||
+              x + w / 2 > W ||
+              placed.some(
+                (p) =>
+                  Math.abs(p.x - x) < (p.w + w) / 2 &&
+                  Math.abs(p.y - y) < fs + 4,
+              )
+            )
+              continue;
+            placed.push({ x, y, w });
+            lab += `<text x="${fx(l.x)}" y="${fx(
+              l.y + fs * 0.35 * u,
+            )}" text-anchor="middle" font-size="${fx(fs * u)}" font-weight="${
+              h ? 700 : 600
+            }" fill="${h ? HEX.fg : HEX.dim}" stroke="${
+              HEX.bg
+            }" stroke-width="${fx(
+              6 * u,
+            )}" paint-order="stroke" stroke-linejoin="round">${esc(t)}</text>`;
+          }
+        }
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${fx(
+          vx,
+        )} ${fx(vy)} ${fx(vw)} ${fx(vh)}" font-family="${FONT}">
+<defs><radialGradient id="bgr" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1b2232"/><stop offset=".7" stop-color="${
+          HEX.bg
+        }"/></radialGradient></defs>
+<rect x="${fx(vx - 1)}" y="${fx(vy - 1)}" width="${fx(vw + 2)}" height="${fx(
+          vh + 2,
+        )}" fill="url(#bgr)"/>
+<g stroke-width="${fx(
+          1.3 * u,
+        )}">${lk}</g>${glow}${dots}${holes}${marks}${lab}</svg>`;
+        return { svg, W, H };
+      }
+      async function toPng() {
+        const { svg, W, H } = buildSVG(),
+          url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })),
+          img = new Image();
+        img.src = url;
+        await img.decode();
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        c.getContext("2d").drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        return new Promise((r) => c.toBlob(r, "image/png"));
+      }
+
+      /* ---------- panel ---------- */
+      async function renderShare() {
+        $("shErr").textContent = "";
+        const G = buildGroups();
+        shareMsgs = packMessages(G);
+        shareMd = chunkMd(mdBlocks(G));
+        $("shTxt").innerHTML = shareMsgs
+          .map(
+            (m, i) =>
+              `<div class="chunk"><div class="ch"><b>${
+                shareMsgs.length > 1
+                  ? `Message ${i + 1} of ${shareMsgs.length}`
+                  : "Message"
+              }</b><small>${
+                m.chars
+              } / 4000 characters</small></div>${previewHtml(m)}</div>`,
+          )
+          .join("");
+        $("shMd").innerHTML = shareMd
+          .map(
+            (c, i) =>
+              `<div class="chunk"><div class="ch"><b>${
+                shareMd.length > 1
+                  ? `Message ${i + 1} of ${shareMd.length}`
+                  : "Message"
+              }</b><small>${
+                c.length
+              } / 2000 characters</small><button data-i="${i}">Copy</button></div><pre>${esc(
+                c,
+              )}</pre></div>`,
+          )
+          .join("");
+        $("shMd")
+          .querySelectorAll("button")
+          .forEach(
+            (b) => (b.onclick = () => copyText(shareMd[+b.dataset.i], b)),
+          );
+        try {
+          imgBlob = await toPng();
+          if (imgUrl) URL.revokeObjectURL(imgUrl);
+          imgUrl = URL.createObjectURL(imgBlob);
+          $("shImg").src = imgUrl;
+        } catch (e) {
+          $("shErr").textContent = "Could not build the image: " + e.message;
+        }
+      }
+      document.querySelectorAll(".mt").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll(".mt")
+              .forEach((x) => x.classList.toggle("on", x === b));
+            $("shPostPanel").hidden = b.dataset.t !== "post";
+            $("shMdPanel").hidden = b.dataset.t !== "md";
+          }),
+      );
+      async function copyText(t, btn) {
+        try {
+          await navigator.clipboard.writeText(t);
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = t;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        flash(btn);
+      }
+      function flash(b) {
+        const o = b.textContent;
+        b.textContent = "Copied ✓";
+        setTimeout(() => (b.textContent = o), 1200);
+      }
+      function download() {
+        if (!imgUrl) return;
+        const a = document.createElement("a");
+        a.href = imgUrl;
+        a.download = "standing-orders.png";
+        a.click();
+      }
+      $("shareBtn").onclick = () => {
+        if (!items.length) {
+          $("msg").textContent = "Load data first.";
+          return;
+        }
+        $("shTitle").value = S.title;
+        $("shNote").value = S.note;
+        $("shCrop").value = S.crop;
+        $("shDetail").value = S.mode;
+        $("shLbls").value = S.lblImg2;
+        $("shB").checked = S.incB;
+        $("shWh").value = S.wh;
+        $("modal").hidden = false;
+        renderShare();
+      };
+      $("mclose").onclick = () => ($("modal").hidden = true);
+      $("modal").onmousedown = (e) => {
+        if (e.target.id === "modal") $("modal").hidden = true;
+      };
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") $("modal").hidden = true;
+      });
+      for (const id of [
+        "shTitle",
+        "shNote",
+        "shCrop",
+        "shDetail",
+        "shLbls",
+        "shB",
+      ]) {
+        for (const ev of ["input", "change"])
+          $(id).addEventListener(ev, () => {
+            S.title = $("shTitle").value;
+            S.note = $("shNote").value;
+            S.crop = $("shCrop").value;
+            S.mode = $("shDetail").value;
+            S.lblImg2 = $("shLbls").value;
+            S.incB = $("shB").checked;
+            save();
+            clearTimeout(shTimer);
+            shTimer = setTimeout(renderShare, 250);
+          });
+      }
+      $("shDl").onclick = download;
+      $("shCpAll").onclick = (e) => copyText(shareMd.join("\n\n"), e.target);
+      $("shCpImg").onclick = async (e) => {
+        try {
+          await navigator.clipboard.write([
+            new ClipboardItem({ "image/png": imgBlob }),
+          ]);
+          flash(e.target);
+        } catch (err) {
+          download();
+          $("shErr").textContent =
+            "Your browser would not copy the image, so it was downloaded instead.";
+        }
+      };
+      $("shPost").onclick = async () => {
+        const url = $("shWh").value.trim(),
+          msg = (t) => ($("shWhMsg").textContent = t);
+        if (
+          !/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\//.test(url)
+        ) {
+          msg("That does not look like a Discord webhook URL.");
+          return;
+        }
+        S.wh = url;
+        save();
+        msg("Posting…");
+        try {
+          for (let i = 0; i < shareMsgs.length; i++) {
+            const fd = new FormData();
+            fd.append(
+              "payload_json",
+              JSON.stringify(postJson(shareMsgs[i], i === 0 && !!imgBlob)),
+            );
+            if (i === 0 && imgBlob)
+              fd.append("files[0]", imgBlob, "standing-orders.png");
+            const r = await fetch(url + "?wait=true&with_components=true", {
+              method: "POST",
+              body: fd,
+            });
+            if (!r.ok) throw new Error("Discord replied " + r.status);
+          }
+          msg("Posted ✓");
+        } catch (e) {
+          msg("Failed: " + e.message + ". Copy and paste instead.");
+        }
+      };
+
+      addEventListener("resize", draw);
+      $("load").onclick = () => {
+        save();
+        loadAll();
+      };
+      buildUs();
+      loadAll();
+    </script>
+  </body>
+</html>
